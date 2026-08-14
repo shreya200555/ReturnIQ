@@ -43,7 +43,7 @@ analyzeBtn.addEventListener("click", async () => {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5001/analyze",
+            "https://returniq-m2up.onrender.com/analyze",
             {
                 method: "POST",
                 body: formData
