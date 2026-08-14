@@ -1,0 +1,21 @@
+order_id,product,category,price,return_reason,customer_id,order_date,return_date
+1001,Wireless Mouse,Electronics,799,Defective,C001,2026-07-01,2026-07-05
+1002,Running Shoes,Footwear,2499,Wrong Size,C002,2026-07-02,2026-07-08
+1003,USB-C Cable,Electronics,499,Defective,C003,2026-07-03,2026-07-06
+1004,Cotton T-Shirt,Clothing,899,Wrong Size,C004,2026-07-03,2026-07-10
+1005,Bluetooth Speaker,Electronics,1999,Not as Expected,C005,2026-07-04,2026-07-09
+1006,Jeans,Clothing,1799,Wrong Size,C006,2026-07-05,2026-07-12
+1007,Phone Case,Accessories,599,Changed Mind,C007,2026-07-06,2026-07-08
+1008,Wireless Mouse,Electronics,799,Defective,C001,2026-07-07,2026-07-11
+1009,Running Shoes,Footwear,2499,Wrong Size,C008,2026-07-08,2026-07-15
+1010,Laptop Stand,Accessories,1499,Not as Expected,C009,2026-07-09,2026-07-13
+1011,Keyboard,Electronics,1299,Defective,C010,2026-07-10,2026-07-14
+1012,Hoodie,Clothing,1599,Wrong Size,C011,2026-07-11,2026-07-17
+1013,USB-C Cable,Electronics,499,Changed Mind,C012,2026-07-12,2026-07-14
+1014,Wireless Mouse,Electronics,799,Defective,C001,2026-07-13,2026-07-16
+1015,Smart Watch,Electronics,3499,Not as Expected,C013,2026-07-14,2026-07-20
+1016,Sneakers,Footwear,2999,Wrong Size,C014,2026-07-15,2026-07-21
+1017,Cotton T-Shirt,Clothing,899,Wrong Size,C015,2026-07-16,2026-07-19
+1018,Phone Case,Accessories,599,Changed Mind,C016,2026-07-17,2026-07-20
+1019,Keyboard,Electronics,1299,Defective,C010,2026-07-18,2026-07-22
+1020,Bluetooth Speaker,Electronics,1999,Defective,C017,2026-07-19,2026-07-24

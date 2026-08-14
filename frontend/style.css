@@ -1,0 +1,785 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    background: #111827;
+    color: white;
+    padding: 24px 50px;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+
+/* =========================================
+   UPLOAD SECTION
+========================================= */
+
+.upload-section {
+    background: white;
+    padding: 45px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 30px;
+}
+
+.upload-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.upload-icon {
+    font-size: 42px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.upload-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.upload-section p {
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.upload-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+input[type="file"] {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+#statusMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.hidden {
+    display: none;
+}
+
+
+/* =========================================
+   KPI CARDS
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #111827;
+}
+
+.stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #eff6ff;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   CHARTS
+========================================= */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+    /*
+       IMPORTANT:
+       Fixed height prevents charts from
+       stretching the page.
+    */
+    height: 400px;
+}
+
+.card-header {
+    margin-bottom: 15px;
+}
+
+.card-header h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.card-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* Chart wrapper controls canvas size */
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   GENERAL PANELS
+========================================= */
+
+.panel {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.section-header {
+    margin-bottom: 22px;
+}
+
+.section-label {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.section-header h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.section-header p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   RETURN RISK CENTER
+========================================= */
+
+.risk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.risk-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #94a3b8;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.risk-card.high {
+    border-left-color: #dc2626;
+}
+
+.risk-card.medium {
+    border-left-color: #f59e0b;
+}
+
+.risk-card.low {
+    border-left-color: #16a34a;
+}
+
+.risk-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.risk-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #e2e8f0;
+}
+
+.risk-card.high .risk-badge {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.risk-card.medium .risk-badge {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.risk-card.low .risk-badge {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.risk-score {
+    text-align: right;
+}
+
+.risk-score strong {
+    font-size: 28px;
+    color: #111827;
+}
+
+.risk-score span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.risk-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.risk-details div {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.risk-details span,
+.risk-reason span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.risk-details strong {
+    font-size: 14px;
+}
+
+.risk-reason {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
+}
+
+.risk-reason strong {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   ROOT CAUSE ANALYSIS
+========================================= */
+
+.root-cause-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.root-cause-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    background: #f8fafc;
+}
+
+.root-cause-card h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.root-cause-meta {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.root-cause-main {
+    background: white;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.root-cause-main span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.root-cause-main strong {
+    font-size: 16px;
+}
+
+.root-cause-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.root-cause-stat {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.root-cause-stat span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.root-cause-stat strong {
+    font-size: 14px;
+}
+
+.affected-products {
+    margin-top: 14px;
+}
+
+.affected-products span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.product-tag {
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   IMPACT SIMULATOR
+========================================= */
+
+.impact-panel {
+    background: white;
+}
+
+.impact-controls {
+    margin-bottom: 25px;
+}
+
+.impact-controls label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.slider-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#reductionSlider {
+    flex: 1;
+    cursor: pointer;
+}
+
+#reductionValue {
+    min-width: 55px;
+    text-align: center;
+    font-weight: bold;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 8px 10px;
+    border-radius: 7px;
+}
+
+.impact-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.impact-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.impact-card span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.impact-card strong {
+    font-size: 25px;
+    color: #111827;
+}
+
+
+/* =========================================
+   RECOMMENDATIONS
+========================================= */
+
+.recommendation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.recommendation-card {
+    display: flex;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.priority-badge {
+    flex-shrink: 0;
+    height: fit-content;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.priority-badge.high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.priority-badge.medium {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.priority-badge.low {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.recommendation-content h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.recommendation-content p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   CUSTOMER RISK
+========================================= */
+
+.customer-risk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.customer-risk-card {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 5px solid #dc2626;
+    padding: 18px;
+    border-radius: 9px;
+}
+
+.customer-risk-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.customer-risk-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.customer-return-count {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #b91c1c;
+}
+
+
+/* =========================================
+   AI INSIGHTS
+========================================= */
+
+.ai-panel {
+    line-height: 1.7;
+}
+
+#aiInsights {
+    color: #334155;
+}
+
+#aiInsights p {
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+#aiInsights h2 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 19px;
+    color: #111827;
+}
+
+#aiInsights h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 17px;
+    color: #1e3a8a;
+}
+
+#aiInsights strong {
+    color: #111827;
+}
+
+#aiInsights ul {
+    margin: 8px 0 18px 20px;
+}
+
+#aiInsights li {
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.risk-grid > p,
+.root-cause-grid > p,
+.recommendation-grid > p,
+.customer-risk-grid > p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .risk-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .root-cause-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-risk-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 0 15px;
+        margin-top: 20px;
+    }
+
+    .header {
+        padding: 20px;
+    }
+
+    .upload-section {
+        padding: 30px 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .chart-card {
+        height: 370px;
+    }
+
+    .chart-container {
+        height: 270px;
+    }
+
+    .risk-details {
+        grid-template-columns: 1fr;
+    }
+
+    .impact-results {
+        grid-template-columns: 1fr;
+    }
+
+    .root-cause-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .risk-card-top {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .risk-score {
+        text-align: left;
+    }
+
+}

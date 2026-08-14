@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReturnIQ | Return Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="header">
+
+        <div class="header-content">
+
+            <div>
+                <h1>ReturnIQ</h1>
+
+                <p>
+                    AI-Powered Return Intelligence Platform
+                </p>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <!-- =========================================
+             UPLOAD SECTION
+        ========================================== -->
+
+        <section class="upload-section">
+
+            <div class="upload-content">
+
+                <span class="upload-icon">📊</span>
+
+                <h2>Analyze Your Returns</h2>
+
+                <p>
+                    Upload your e-commerce return dataset to uncover
+                    return patterns, product risks, root causes and
+                    actionable business insights.
+                </p>
+
+                <div class="upload-box">
+
+                    <input
+                        type="file"
+                        id="csvFile"
+                        accept=".csv"
+                    >
+
+                    <button id="analyzeBtn">
+                        Analyze Dataset
+                    </button>
+
+                </div>
+
+                <p id="statusMessage"></p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             DASHBOARD
+        ========================================== -->
+
+        <section
+            id="dashboard"
+            class="dashboard hidden"
+        >
+
+
+            <!-- =====================================
+                 KPI CARDS
+            ====================================== -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">↩</span>
+
+                    <h3>Total Returns</h3>
+
+                    <p id="totalReturns">-</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">₹</span>
+
+                    <h3>Total Return Value</h3>
+
+                    <p id="totalReturnValue">-</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">◈</span>
+
+                    <h3>Average Return Value</h3>
+
+                    <p id="averageReturnValue">-</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">👥</span>
+
+                    <h3>Unique Customers</h3>
+
+                    <p id="uniqueCustomers">-</p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 CHARTS
+            ====================================== -->
+
+            <div class="charts-grid">
+
+
+                <div class="chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>Return Reasons</h2>
+
+                            <p>
+                                Why customers are returning products
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="returnReasonsChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>Returns by Category</h2>
+
+                            <p>
+                                Categories generating the most returns
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="categoryChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 RETURN RISK CENTER
+            ====================================== -->
+
+            <section class="panel risk-panel">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            PRODUCT INTELLIGENCE
+                        </span>
+
+                        <h2>🚨 Return Risk Center</h2>
+
+                        <p>
+                            Products ranked by return risk,
+                            defect frequency and financial impact.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="productRisks"
+                    class="risk-grid"
+                >
+
+                    <p>
+                        Risk analysis will appear here after
+                        uploading a dataset.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 ROOT CAUSE ANALYSIS
+            ====================================== -->
+
+            <section class="panel">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            ROOT CAUSE
+                        </span>
+
+                        <h2>🔍 Why Are Returns Happening?</h2>
+
+                        <p>
+                            Identify the dominant return driver
+                            for each product category.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="rootCauses"
+                    class="root-cause-grid"
+                >
+
+                    <p>
+                        Root cause analysis will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 FINANCIAL IMPACT
+            ====================================== -->
+
+            <section class="panel impact-panel">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            FINANCIAL SIMULATION
+                        </span>
+
+                        <h2>💰 Return Impact Simulator</h2>
+
+                        <p>
+                            Estimate how much value could be preserved
+                            by reducing returns.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="impact-controls">
+
+                    <label for="reductionSlider">
+                        Target return reduction
+                    </label>
+
+                    <div class="slider-row">
+
+                        <input
+                            type="range"
+                            id="reductionSlider"
+                            min="0"
+                            max="100"
+                            value="20"
+                        >
+
+                        <span id="reductionValue">
+                            20%
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="impact-results">
+
+                    <div class="impact-card">
+
+                        <span>
+                            Estimated Returns Avoided
+                        </span>
+
+                        <strong id="returnsAvoided">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="impact-card">
+
+                        <span>
+                            Potential Value Preserved
+                        </span>
+
+                        <strong id="valuePreserved">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 RECOMMENDATIONS
+            ====================================== -->
+
+            <section class="panel">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            ACTION CENTER
+                        </span>
+
+                        <h2>🎯 Recommended Actions</h2>
+
+                        <p>
+                            Data-driven actions prioritized by
+                            business impact.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="recommendations"
+                    class="recommendation-grid"
+                >
+
+                    <p>
+                        Recommendations will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 CUSTOMER RISK
+            ====================================== -->
+
+            <section class="panel">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            CUSTOMER INTELLIGENCE
+                        </span>
+
+                        <h2>👤 Customer Return Risk</h2>
+
+                        <p>
+                            Accounts showing unusually high
+                            return activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="suspiciousCustomers"
+                    class="customer-risk-grid"
+                >
+
+                    <p>
+                        No suspicious activity detected.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 AI INSIGHTS
+            ====================================== -->
+
+            <section class="panel ai-panel">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            AI ANALYSIS
+                        </span>
+
+                        <h2>🤖 AI Executive Insights</h2>
+
+                        <p>
+                            Gemini-generated interpretation of
+                            the detected business patterns.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="aiInsights">
+
+                    <p>
+                        AI insights will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================
+         CHART.JS
+    ========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <!-- =========================================
+         RETURNIQ SCRIPT
+    ========================================== -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
